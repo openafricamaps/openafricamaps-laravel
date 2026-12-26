@@ -1,0 +1,3 @@
+# Loads the package in the test application, for Larastan and `vendor/bin/testbench`.
+providers:
+  - OpenAfricaMaps\Laravel\OamServiceProvider

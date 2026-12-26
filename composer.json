@@ -1,0 +1,53 @@
+{
+    "name": "openafricamaps/laravel",
+    "description": "OpenAfricaMaps SDK for Laravel: maps, routes, places and regions of Africa, with a Blade map and Google Maps and Mapbox adapters.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["openafricamaps", "laravel", "maps", "africa", "geocoding", "routing", "maplibre", "openstreetmap"],
+    "homepage": "https://github.com/openafricamaps/openafricamaps#readme",
+    "support": {
+        "issues": "https://github.com/openafricamaps/openafricamaps/issues",
+        "source": "https://github.com/openafricamaps/openafricamaps/tree/main/sdks/laravel"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0",
+        "nesbot/carbon": "^3.8.4"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.24",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5.3 || ^12.5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "OpenAfricaMaps\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OpenAfricaMaps\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["OpenAfricaMaps\\Laravel\\OamServiceProvider"],
+            "aliases": {
+                "Oam": "OpenAfricaMaps\\Laravel\\Facades\\Oam"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

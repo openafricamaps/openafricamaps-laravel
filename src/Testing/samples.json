@@ -1,0 +1,1659 @@
+{
+  "geocode": {
+    "data": [
+      {
+        "source": "local",
+        "type": "admin_area",
+        "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+        "name": "Bamako",
+        "countryCode": "ML",
+        "location": {
+          "latitude": 12.604354500000072,
+          "longitude": -7.988245140979261
+        },
+        "confidence": 1
+      }
+    ],
+    "meta": {
+      "limit": 1
+    }
+  },
+  "geocodeBatch": {
+    "data": [
+      {
+        "index": 0,
+        "ok": true,
+        "results": [
+          {
+            "source": "local",
+            "type": "admin_area",
+            "id": "521f82d0-2671-42cb-aa3e-43d9b4ef899d",
+            "name": "Kayes",
+            "countryCode": "ML",
+            "location": {
+              "latitude": 14.608343000000072,
+              "longitude": -11.416099049029379
+            },
+            "confidence": 1
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "total": 2,
+      "succeeded": 2,
+      "failed": 0
+    }
+  },
+  "autocomplete": {
+    "data": [
+      {
+        "source": "osm",
+        "type": "pharmacy",
+        "id": "place:n7737124712",
+        "name": "MA PHARMACIE",
+        "displayName": "MA PHARMACIE, Baco Djicoroni Golf, Bamako",
+        "countryCode": "ml",
+        "location": {
+          "latitude": 12.5866962,
+          "longitude": -8.0012129
+        },
+        "confidence": null,
+        "address": {
+          "suburb": "Baco Djicoroni Golf",
+          "city": "Bamako",
+          "state": "Bamako",
+          "country": "Mali",
+          "countryCode": "ml"
+        },
+        "matchedSubstrings": [
+          {
+            "offset": 3,
+            "length": 9
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "limit": 2,
+      "minLength": 3
+    }
+  },
+  "reverse": {
+    "data": {
+      "country": {
+        "code": "ML",
+        "name": "Mali"
+      },
+      "breadcrumb": [
+        {
+          "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+          "name": "Bamako",
+          "slug": "bamako",
+          "level": 1,
+          "localType": null,
+          "countryCode": "ML",
+          "parentId": null
+        },
+        {
+          "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+          "name": "Bamako",
+          "slug": "bamako-adm2",
+          "level": 2,
+          "localType": null,
+          "countryCode": "ML",
+          "parentId": "aba8d122-8048-41fd-9d7b-fd212100a0ae"
+        }
+      ],
+      "locality": {
+        "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+        "name": "Bolibana",
+        "kind": "QUARTER",
+        "distanceMeters": 312
+      },
+      "landmark": {
+        "id": "n4281287094",
+        "name": "BNDA",
+        "category": "banque-transfert",
+        "distanceMeters": 4,
+        "direction": "W"
+      },
+      "humanAddress": "À côté de BNDA, Bolibana, Bamako",
+      "plusCode": {
+        "global": "7C4HJXQW+MV",
+        "local": "JXQW+MV"
+      },
+      "resolution": "VORONOI",
+      "address": {
+        "road": "Avenue Mamadou Konaté",
+        "displayName": "Avenue Mamadou Konaté, Bolibana, Bamako"
+      }
+    }
+  },
+  "reverseBatch": {
+    "data": [
+      {
+        "index": 0,
+        "ok": true,
+        "result": {
+          "country": {
+            "code": "ML",
+            "name": "Mali"
+          },
+          "breadcrumb": [
+            {
+              "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+              "name": "Bamako",
+              "slug": "bamako",
+              "level": 1,
+              "localType": null,
+              "countryCode": "ML",
+              "parentId": null
+            },
+            {
+              "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+              "name": "Bamako",
+              "slug": "bamako-adm2",
+              "level": 2,
+              "localType": null,
+              "countryCode": "ML",
+              "parentId": "aba8d122-8048-41fd-9d7b-fd212100a0ae"
+            }
+          ],
+          "locality": {
+            "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+            "name": "Bolibana",
+            "kind": "QUARTER",
+            "distanceMeters": 312
+          },
+          "landmark": {
+            "id": "n4281287094",
+            "name": "BNDA",
+            "category": "banque-transfert",
+            "distanceMeters": 4,
+            "direction": "W"
+          },
+          "humanAddress": "À côté de BNDA, Bolibana, Bamako",
+          "plusCode": {
+            "global": "7C4HJXQW+MV",
+            "local": "JXQW+MV"
+          },
+          "resolution": "VORONOI"
+        }
+      }
+    ],
+    "meta": {
+      "total": 2,
+      "succeeded": 1,
+      "failed": 1
+    }
+  },
+  "validateAddress": {
+    "data": {
+      "verdict": "CONFIRMED",
+      "precision": "street",
+      "confirmedParts": 3,
+      "checkedParts": 3,
+      "suggestedAddress": "Rue 14, Badalabougou, Bamako",
+      "location": {
+        "latitude": 12.625464214510563,
+        "longitude": -7.986742937185956
+      },
+      "place": {
+        "country": {
+          "code": "ML",
+          "name": "Mali"
+        },
+        "breadcrumb": [
+          {
+            "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+            "name": "Bamako",
+            "slug": "bamako",
+            "level": 1,
+            "localType": null,
+            "countryCode": "ML",
+            "parentId": null
+          },
+          {
+            "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+            "name": "Bamako",
+            "slug": "bamako-adm2",
+            "level": 2,
+            "localType": null,
+            "countryCode": "ML",
+            "parentId": "aba8d122-8048-41fd-9d7b-fd212100a0ae"
+          }
+        ],
+        "locality": {
+          "id": "3c749fb2-0279-44b1-909b-6ed1c7e01167",
+          "name": "Badalabougou Est",
+          "kind": "SUBURB",
+          "distanceMeters": 274
+        },
+        "landmark": {
+          "id": "n3736329962",
+          "name": "Ecole privée college horizon",
+          "category": "education-ecole",
+          "distanceMeters": 136,
+          "direction": "NW"
+        },
+        "humanAddress": "À 140 m au nord-ouest de Ecole privée college horizon, Badalabougou Est, Bamako",
+        "plusCode": {
+          "global": "7C4JJ2G7+58",
+          "local": "J2G7+58"
+        },
+        "resolution": "VORONOI"
+      },
+      "parts": [
+        {
+          "text": "Rue 14",
+          "type": "street",
+          "status": "CONFIRMED",
+          "name": "Rue 14",
+          "location": {
+            "latitude": 12.625464214510563,
+            "longitude": -7.986742937185956
+          }
+        },
+        {
+          "text": "Badalabougou",
+          "type": "locality",
+          "status": "CONFIRMED",
+          "name": "Badalabougou",
+          "location": {
+            "latitude": 12.6189442,
+            "longitude": -7.9933098
+          }
+        },
+        {
+          "text": "Bamako",
+          "type": "locality",
+          "status": "CONFIRMED",
+          "name": "Bamako",
+          "location": {
+            "latitude": 12.649319,
+            "longitude": -8.000337
+          }
+        }
+      ]
+    }
+  },
+  "encodePlusCode": {
+    "data": {
+      "code": "7C4HJXQW+MV",
+      "shortCode": "JXQW+MV",
+      "location": {
+        "latitude": 12.6391875,
+        "longitude": -8.0028125
+      },
+      "bbox": [
+        -8.002875,
+        12.639125,
+        -8.002749999999999,
+        12.63925
+      ]
+    }
+  },
+  "decodePlusCode": {
+    "data": {
+      "code": "7C4HJXQW+MV",
+      "shortCode": "JXQW+MV",
+      "location": {
+        "latitude": 12.6391875,
+        "longitude": -8.0028125
+      },
+      "bbox": [
+        -8.002875,
+        12.639125,
+        -8.002749999999999,
+        12.63925
+      ]
+    }
+  },
+  "search": {
+    "data": {
+      "places": [
+        {
+          "id": "n6964030771",
+          "name": "Pharmacie Da",
+          "location": {
+            "latitude": 12.6388688,
+            "longitude": -8.0029031
+          },
+          "address": null,
+          "category": {
+            "id": "cmwrh5rn70002ogumvog017ca",
+            "name": "Pharmacy",
+            "slug": "pharmacie",
+            "icon": "pill:#059669"
+          },
+          "contact": {
+            "phone": null,
+            "website": null
+          },
+          "openingHours": null,
+          "isOpenNow": null,
+          "geo": {
+            "country": {
+              "code": "ML",
+              "name": "Mali"
+            },
+            "area": {
+              "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+              "name": "Bamako",
+              "level": 2,
+              "localType": null
+            },
+            "locality": {
+              "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+              "name": "Bolibana",
+              "kind": "QUARTER"
+            }
+          },
+          "osm": {
+            "type": "node",
+            "id": 6964030771,
+            "url": "https://www.openstreetmap.org/node/6964030771"
+          },
+          "tags": {
+            "name": "Pharmacie Da",
+            "source": "survey 2019 - SOTRAMA / World Bank",
+            "highway": "bus_stop",
+            "official_status": "unofficial",
+            "public_transport": "platform"
+          },
+          "distanceMeters": 38,
+          "updatedAt": "2026-11-22T08:10:57.990Z"
+        }
+      ],
+      "addresses": [
+        {
+          "source": "osm",
+          "type": "pharmacy",
+          "id": "place:n5724185603",
+          "name": "Pharmacie Coura",
+          "displayName": "Pharmacie Coura, Bolibana, Bamako",
+          "countryCode": "ml",
+          "location": {
+            "latitude": 12.6378507,
+            "longitude": -8.0038278
+          },
+          "confidence": null,
+          "address": {
+            "suburb": "Bolibana",
+            "city": "Bamako",
+            "state": "Bamako",
+            "country": "Mali",
+            "countryCode": "ml"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "limit": 1,
+      "counts": {
+        "places": 1,
+        "addresses": 1
+      }
+    }
+  },
+  "places": {
+    "data": [
+      {
+        "id": "n6964030771",
+        "name": "Pharmacie Da",
+        "location": {
+          "latitude": 12.6388688,
+          "longitude": -8.0029031
+        },
+        "address": null,
+        "category": {
+          "id": "cmwrh5rn70002ogumvog017ca",
+          "name": "Pharmacy",
+          "slug": "pharmacie",
+          "icon": "pill:#059669"
+        },
+        "contact": {
+          "phone": null,
+          "website": null
+        },
+        "openingHours": null,
+        "isOpenNow": null,
+        "geo": {
+          "country": {
+            "code": "ML",
+            "name": "Mali"
+          },
+          "area": {
+            "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+            "name": "Bamako",
+            "level": 2,
+            "localType": null
+          },
+          "locality": {
+            "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+            "name": "Bolibana",
+            "kind": "QUARTER"
+          }
+        },
+        "osm": {
+          "type": "node",
+          "id": 6964030771,
+          "url": "https://www.openstreetmap.org/node/6964030771"
+        },
+        "tags": {
+          "name": "Pharmacie Da",
+          "source": "survey 2019 - SOTRAMA / World Bank",
+          "highway": "bus_stop",
+          "official_status": "unofficial",
+          "public_transport": "platform"
+        },
+        "distanceMeters": 38,
+        "updatedAt": "2026-11-22T08:10:57.990Z"
+      }
+    ],
+    "meta": {
+      "limit": 1,
+      "nextCursor": null
+    }
+  },
+  "place": {
+    "data": {
+      "id": "n6964030771",
+      "name": "Pharmacie Da",
+      "location": {
+        "latitude": 12.6388688,
+        "longitude": -8.0029031
+      },
+      "address": null,
+      "category": {
+        "id": "cmwrh5rn70002ogumvog017ca",
+        "name": "Pharmacy",
+        "slug": "pharmacie",
+        "icon": "pill:#059669"
+      },
+      "contact": {
+        "phone": null,
+        "website": null
+      },
+      "openingHours": null,
+      "isOpenNow": null,
+      "geo": {
+        "country": {
+          "code": "ML",
+          "name": "Mali"
+        },
+        "area": {
+          "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+          "name": "Bamako",
+          "level": 2,
+          "localType": null
+        },
+        "locality": {
+          "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+          "name": "Bolibana",
+          "kind": "QUARTER"
+        }
+      },
+      "osm": {
+        "type": "node",
+        "id": 6964030771,
+        "url": "https://www.openstreetmap.org/node/6964030771"
+      },
+      "tags": {
+        "name": "Pharmacie Da",
+        "source": "survey 2019 - SOTRAMA / World Bank",
+        "highway": "bus_stop",
+        "official_status": "unofficial",
+        "public_transport": "platform"
+      },
+      "distanceMeters": 38,
+      "updatedAt": "2026-11-22T08:10:57.990Z"
+    }
+  },
+  "categories": {
+    "data": [
+      {
+        "id": "cmwrh5rkz0000ogumenrvviwi",
+        "name": "Food & Drink",
+        "slug": "restaurant-alimentation",
+        "icon": "utensils:#ea580c",
+        "description": "Restaurants, fast food, cafés, bars and ice-cream shops",
+        "parentId": null
+      },
+      {
+        "id": "cmwrh5rn00001ogumxrxymxmi",
+        "name": "Bakery & Pastry",
+        "slug": "boulangerie-patisserie",
+        "icon": "cake:#d97706",
+        "description": "Bakeries, pastry shops and bread depots",
+        "parentId": null
+      }
+    ]
+  },
+  "placesAlongRoute": {
+    "data": [
+      {
+        "id": "n11738522212",
+        "name": "EEPM Bamako Coura",
+        "location": {
+          "latitude": 12.6395564,
+          "longitude": -8.002046
+        },
+        "address": null,
+        "category": {
+          "id": "cmwrh5rnk0004ogum3gv1s2ms",
+          "name": "Place of Worship",
+          "slug": "lieu-de-culte",
+          "icon": "landmark:#0284c7"
+        },
+        "contact": {
+          "phone": null,
+          "website": null
+        },
+        "openingHours": null,
+        "isOpenNow": null,
+        "geo": {
+          "country": {
+            "code": "ML",
+            "name": "Mali"
+          },
+          "area": {
+            "id": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+            "name": "Bamako",
+            "level": 2,
+            "localType": null
+          },
+          "locality": {
+            "id": "cb88e7c5-87bd-4892-8816-0d89b31ce6a6",
+            "name": "Bolibana",
+            "kind": "QUARTER"
+          }
+        },
+        "osm": {
+          "type": "node",
+          "id": 11738522212,
+          "url": "https://www.openstreetmap.org/node/11738522212"
+        },
+        "tags": {
+          "name": "EEPM Bamako Coura",
+          "amenity": "place_of_worship"
+        },
+        "distanceMeters": 0,
+        "updatedAt": "2026-11-22T08:10:57.990Z"
+      }
+    ],
+    "meta": {
+      "limit": 1,
+      "bufferMeters": 300
+    }
+  },
+  "aggregatePlaces": {
+    "data": {
+      "total": 388,
+      "categories": [
+        {
+          "slug": "services-administration",
+          "name": "Public Services",
+          "count": 207
+        },
+        {
+          "slug": "telephonie-electronique",
+          "name": "Phones & Electronics",
+          "count": 33
+        },
+        {
+          "slug": "banque-transfert",
+          "name": "Bank & Money Transfer",
+          "count": 25
+        },
+        {
+          "slug": "boutique-kiosque",
+          "name": "Shop & Grocery",
+          "count": 25
+        },
+        {
+          "slug": "pharmacie",
+          "name": "Pharmacy",
+          "count": 16
+        },
+        {
+          "slug": "restaurant-alimentation",
+          "name": "Food & Drink",
+          "count": 15
+        },
+        {
+          "slug": "hotel-hebergement",
+          "name": "Accommodation",
+          "count": 10
+        },
+        {
+          "slug": "lieu-de-culte",
+          "name": "Place of Worship",
+          "count": 10
+        },
+        {
+          "slug": "mode-habillement",
+          "name": "Clothing & Tailoring",
+          "count": 9
+        },
+        {
+          "slug": "sante-clinique",
+          "name": "Health",
+          "count": 9
+        },
+        {
+          "slug": "station-service",
+          "name": "Fuel Station",
+          "count": 9
+        },
+        {
+          "slug": "education-ecole",
+          "name": "Education",
+          "count": 7
+        },
+        {
+          "slug": "supermarche",
+          "name": "Supermarket",
+          "count": 7
+        },
+        {
+          "slug": "boulangerie-patisserie",
+          "name": "Bakery & Pastry",
+          "count": 2
+        },
+        {
+          "slug": "marche-commerce",
+          "name": "Market",
+          "count": 2
+        },
+        {
+          "slug": "coiffure-beaute",
+          "name": "Hair & Beauty",
+          "count": 1
+        },
+        {
+          "slug": "sport-loisirs",
+          "name": "Sport, Leisure & Culture",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "countries": {
+    "data": [
+      {
+        "code": "ML",
+        "iso3": "MLI",
+        "name": "Mali",
+        "status": "READY",
+        "osmDataTimestamp": "2026-11-22T06:47:18.000Z",
+        "timezone": "Africa/Bamako",
+        "defaultLocale": "fr",
+        "map": {
+          "center": {
+            "latitude": 17.58772691350012,
+            "longitude": -0.7416176114620496
+          },
+          "defaultZoom": null
+        },
+        "levelLabels": []
+      }
+    ]
+  },
+  "country": {
+    "data": {
+      "code": "ML",
+      "iso3": "MLI",
+      "name": "Mali",
+      "status": "READY",
+      "osmDataTimestamp": "2026-11-22T06:47:18.000Z",
+      "timezone": "Africa/Bamako",
+      "defaultLocale": "fr",
+      "map": {
+        "center": {
+          "latitude": 17.58772691350012,
+          "longitude": -0.7416176114620496
+        },
+        "defaultZoom": null
+      },
+      "levelLabels": []
+    }
+  },
+  "areas": {
+    "data": [
+      {
+        "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+        "name": "Bamako",
+        "slug": "bamako",
+        "level": 1,
+        "localType": null,
+        "countryCode": "ML",
+        "parentId": null
+      }
+    ]
+  },
+  "area": {
+    "data": {
+      "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+      "name": "Bamako",
+      "slug": "bamako",
+      "level": 1,
+      "localType": null,
+      "countryCode": "ML",
+      "parentId": null,
+      "breadcrumb": [
+        {
+          "id": "aba8d122-8048-41fd-9d7b-fd212100a0ae",
+          "name": "Bamako",
+          "slug": "bamako",
+          "level": 1,
+          "localType": null,
+          "countryCode": "ML",
+          "parentId": null
+        }
+      ]
+    }
+  },
+  "geofence": {
+    "data": [
+      {
+        "point": "m",
+        "inside": [
+          "z"
+        ],
+        "nearest": null
+      },
+      {
+        "point": "1",
+        "inside": [],
+        "nearest": {
+          "zone": "z",
+          "distanceMeters": 28501
+        }
+      }
+    ],
+    "meta": {
+      "points": 2,
+      "zones": 1,
+      "outside": 1
+    }
+  },
+  "timeZone": {
+    "data": {
+      "timeZone": "Africa/Bamako",
+      "name": "heure moyenne de Greenwich",
+      "utcOffsetMinutes": 0,
+      "localTime": "2026-12-24T08:00:00+00:00",
+      "country": {
+        "code": "ML",
+        "name": "Mali"
+      }
+    }
+  },
+  "localities": {
+    "data": [
+      {
+        "id": "26c80631-09f0-4ab2-9ed3-c4e36d1c910b",
+        "name": "Bolibana",
+        "slug": "bolibana",
+        "kind": "QUARTER",
+        "countryCode": "ML",
+        "areaId": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+        "location": {
+          "latitude": 12.6051607,
+          "longitude": -7.9979611
+        }
+      }
+    ],
+    "meta": {
+      "limit": 1
+    }
+  },
+  "directions": {
+    "data": {
+      "routes": [
+        {
+          "distanceMeters": 3798,
+          "durationSeconds": 335,
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -8.002662,
+                12.639193
+              ],
+              [
+                -8.002668,
+                12.639078
+              ],
+              [
+                -8.002534,
+                12.639204
+              ],
+              [
+                -8.002569,
+                12.63935
+              ],
+              [
+                -8.00262,
+                12.639564
+              ],
+              [
+                -7.98002,
+                12.650138
+              ]
+            ]
+          },
+          "legs": [
+            {
+              "distanceMeters": 3798,
+              "durationSeconds": 335,
+              "maneuvers": [
+                {
+                  "type": "depart",
+                  "streetName": null,
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "location": {
+                    "latitude": 12.639193,
+                    "longitude": -8.002662
+                  },
+                  "importance": "normal",
+                  "bearingBefore": 0,
+                  "bearingAfter": 183
+                },
+                {
+                  "type": "turn",
+                  "modifier": "sharp left",
+                  "streetName": "Avenue Mamadou Konaté",
+                  "distanceMeters": 13,
+                  "durationSeconds": 12,
+                  "location": {
+                    "latitude": 12.639078,
+                    "longitude": -8.002668
+                  },
+                  "importance": "important",
+                  "bearingBefore": 182,
+                  "bearingAfter": 45
+                },
+                {
+                  "type": "arrive",
+                  "modifier": "right",
+                  "streetName": null,
+                  "distanceMeters": 89,
+                  "durationSeconds": 16,
+                  "location": {
+                    "latitude": 12.650138,
+                    "longitude": -7.98002
+                  },
+                  "importance": "critical",
+                  "bearingBefore": 82,
+                  "bearingAfter": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "engine": "osrm"
+    }
+  },
+  "navigation": {
+    "data": {
+      "engine": "osrm",
+      "language": "fr",
+      "routes": [
+        {
+          "distanceMeters": 3798,
+          "durationSeconds": 335,
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -8.002662,
+                12.639193
+              ],
+              [
+                -8.002668,
+                12.639078
+              ],
+              [
+                -8.002534,
+                12.639204
+              ],
+              [
+                -8.002569,
+                12.63935
+              ],
+              [
+                -8.00262,
+                12.639564
+              ],
+              [
+                -7.98002,
+                12.650138
+              ]
+            ]
+          },
+          "legs": [
+            {
+              "distanceMeters": 3798,
+              "durationSeconds": 335,
+              "maneuvers": [
+                {
+                  "type": "depart",
+                  "streetName": null,
+                  "distanceMeters": 0,
+                  "durationSeconds": 0,
+                  "location": {
+                    "latitude": 12.639193,
+                    "longitude": -8.002662
+                  },
+                  "importance": "normal",
+                  "bearingBefore": 0,
+                  "bearingAfter": 183,
+                  "instruction": "Tu démarres",
+                  "voiceInstruction": "Démarrage"
+                },
+                {
+                  "type": "turn",
+                  "modifier": "sharp left",
+                  "streetName": "Avenue Mamadou Konaté",
+                  "distanceMeters": 13,
+                  "durationSeconds": 12,
+                  "location": {
+                    "latitude": 12.639078,
+                    "longitude": -8.002668
+                  },
+                  "importance": "important",
+                  "bearingBefore": 182,
+                  "bearingAfter": 45,
+                  "instruction": "Dans 10 mètres, tu tournes à gauche sur Avenue Mamadou Konaté",
+                  "voiceInstruction": "tu tournes à gauche"
+                },
+                {
+                  "type": "arrive",
+                  "modifier": "right",
+                  "streetName": null,
+                  "distanceMeters": 89,
+                  "durationSeconds": 16,
+                  "location": {
+                    "latitude": 12.650138,
+                    "longitude": -7.98002
+                  },
+                  "importance": "critical",
+                  "bearingBefore": 82,
+                  "bearingAfter": 0,
+                  "instruction": "Dans 90 mètres, tu arrives à destination",
+                  "voiceInstruction": "Tu arrives à destination"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "eta": {
+    "data": {
+      "mode": "driving",
+      "distanceMeters": 3798,
+      "durationSeconds": 335,
+      "departAt": "2026-12-26T03:44:09.104Z",
+      "arriveAt": "2026-12-26T03:49:44.104Z",
+      "trafficAware": false,
+      "engine": "osrm"
+    }
+  },
+  "matrix": {
+    "data": {
+      "mode": "driving",
+      "origins": [
+        {
+          "latitude": 12.6392,
+          "longitude": -8.0028
+        },
+        {
+          "latitude": 12.65,
+          "longitude": -7.98
+        }
+      ],
+      "destinations": [
+        {
+          "latitude": 12.6392,
+          "longitude": -8.0028
+        },
+        {
+          "latitude": 12.65,
+          "longitude": -7.98
+        }
+      ],
+      "durations": [
+        [
+          0,
+          335
+        ],
+        [
+          323,
+          0
+        ]
+      ],
+      "distances": [
+        [
+          0,
+          3798
+        ],
+        [
+          3874,
+          0
+        ]
+      ],
+      "engine": "osrm"
+    },
+    "meta": {
+      "cells": 4
+    }
+  },
+  "mapMatching": {
+    "data": {
+      "points": [
+        {
+          "location": {
+            "latitude": 12.639073,
+            "longitude": -8.002673
+          },
+          "offsetMeters": 20,
+          "streetName": "Avenue Mamadou Konaté",
+          "sourceIndex": 0
+        },
+        {
+          "location": {
+            "latitude": 12.639703,
+            "longitude": -8.002003
+          },
+          "offsetMeters": 0,
+          "streetName": "Avenue de la Nation",
+          "sourceIndex": 1
+        },
+        {
+          "location": {
+            "latitude": 12.639907,
+            "longitude": -8.001185
+          },
+          "offsetMeters": 23,
+          "streetName": null,
+          "sourceIndex": 2
+        }
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -8.002673,
+            12.639073
+          ],
+          [
+            -8.002668,
+            12.639078
+          ],
+          [
+            -8.002534,
+            12.639204
+          ],
+          [
+            -8.002003,
+            12.639703
+          ],
+          [
+            -8.001684,
+            12.640003
+          ],
+          [
+            -8.001185,
+            12.639907
+          ]
+        ]
+      },
+      "segments": [
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -8.002673,
+                12.639073
+              ],
+              [
+                -8.002668,
+                12.639078
+              ],
+              [
+                -8.002534,
+                12.639204
+              ],
+              [
+                -8.002003,
+                12.639703
+              ],
+              [
+                -8.001684,
+                12.640003
+              ],
+              [
+                -8.001185,
+                12.639907
+              ]
+            ]
+          },
+          "distanceMeters": 229,
+          "confidence": 0.769419651
+        }
+      ],
+      "distanceMeters": 229,
+      "confidence": 0.769419651,
+      "engine": "osrm"
+    },
+    "meta": {
+      "submitted": 3,
+      "matched": 3,
+      "confidence": 0.769419651
+    }
+  },
+  "optimize": {
+    "data": {
+      "route": {
+        "distanceMeters": 7508,
+        "durationSeconds": 749,
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -8.002662,
+              12.639193
+            ],
+            [
+              -8.002668,
+              12.639078
+            ],
+            [
+              -8.002534,
+              12.639204
+            ],
+            [
+              -8.002569,
+              12.63935
+            ],
+            [
+              -8.00262,
+              12.639564
+            ],
+            [
+              -8.002662,
+              12.639193
+            ]
+          ]
+        },
+        "legs": [
+          {
+            "distanceMeters": 2086,
+            "durationSeconds": 242,
+            "maneuvers": [
+              {
+                "type": "depart",
+                "streetName": null,
+                "distanceMeters": 0,
+                "durationSeconds": 0,
+                "location": {
+                  "latitude": 12.639193,
+                  "longitude": -8.002662
+                },
+                "importance": "normal",
+                "bearingBefore": 0,
+                "bearingAfter": 183
+              },
+              {
+                "type": "turn",
+                "modifier": "sharp left",
+                "streetName": "Avenue Mamadou Konaté",
+                "distanceMeters": 13,
+                "durationSeconds": 12,
+                "location": {
+                  "latitude": 12.639078,
+                  "longitude": -8.002668
+                },
+                "importance": "important",
+                "bearingBefore": 182,
+                "bearingAfter": 45
+              },
+              {
+                "type": "arrive",
+                "modifier": "right",
+                "streetName": "Rue 465",
+                "distanceMeters": 154,
+                "durationSeconds": 28,
+                "location": {
+                  "latitude": 12.645096,
+                  "longitude": -7.989699
+                },
+                "importance": "critical",
+                "bearingBefore": 162,
+                "bearingAfter": 0
+              }
+            ]
+          },
+          {
+            "distanceMeters": 1548,
+            "durationSeconds": 184,
+            "maneuvers": [
+              {
+                "type": "depart",
+                "streetName": "Rue 465",
+                "distanceMeters": 0,
+                "durationSeconds": 0,
+                "location": {
+                  "latitude": 12.645096,
+                  "longitude": -7.989699
+                },
+                "importance": "normal",
+                "bearingBefore": 0,
+                "bearingAfter": 342
+              },
+              {
+                "type": "turn",
+                "modifier": "right",
+                "streetName": "Rue Titi Niaré",
+                "distanceMeters": 154,
+                "durationSeconds": 31,
+                "location": {
+                  "latitude": 12.64642,
+                  "longitude": -7.990144
+                },
+                "importance": "important",
+                "bearingBefore": 340,
+                "bearingAfter": 80
+              },
+              {
+                "type": "arrive",
+                "modifier": "right",
+                "streetName": null,
+                "distanceMeters": 89,
+                "durationSeconds": 16,
+                "location": {
+                  "latitude": 12.650138,
+                  "longitude": -7.98002
+                },
+                "importance": "critical",
+                "bearingBefore": 82,
+                "bearingAfter": 0
+              }
+            ]
+          },
+          {
+            "distanceMeters": 3874,
+            "durationSeconds": 323,
+            "maneuvers": [
+              {
+                "type": "depart",
+                "streetName": null,
+                "distanceMeters": 0,
+                "durationSeconds": 0,
+                "location": {
+                  "latitude": 12.650138,
+                  "longitude": -7.98002
+                },
+                "importance": "normal",
+                "bearingBefore": 0,
+                "bearingAfter": 262
+              },
+              {
+                "type": "turn",
+                "modifier": "right",
+                "streetName": "Rue Achkhabad",
+                "distanceMeters": 89,
+                "durationSeconds": 18,
+                "location": {
+                  "latitude": 12.650025,
+                  "longitude": -7.980834
+                },
+                "importance": "important",
+                "bearingBefore": 261,
+                "bearingAfter": 350
+              },
+              {
+                "type": "arrive",
+                "modifier": "right",
+                "streetName": null,
+                "distanceMeters": 41,
+                "durationSeconds": 10,
+                "location": {
+                  "latitude": 12.639193,
+                  "longitude": -8.002662
+                },
+                "importance": "critical",
+                "bearingBefore": 183,
+                "bearingAfter": 0
+              }
+            ]
+          }
+        ]
+      },
+      "waypointOrder": [
+        0,
+        2,
+        1
+      ],
+      "waypoints": [
+        {
+          "inputIndex": 0,
+          "tripIndex": 0,
+          "location": {
+            "latitude": 12.639193,
+            "longitude": -8.002662
+          },
+          "name": null
+        },
+        {
+          "inputIndex": 2,
+          "tripIndex": 1,
+          "location": {
+            "latitude": 12.645096,
+            "longitude": -7.989699
+          },
+          "name": "Rue 465"
+        },
+        {
+          "inputIndex": 1,
+          "tripIndex": 2,
+          "location": {
+            "latitude": 12.650138,
+            "longitude": -7.98002
+          },
+          "name": null
+        }
+      ],
+      "engine": "osrm"
+    },
+    "meta": {
+      "stops": 3,
+      "roundtrip": true
+    }
+  },
+  "optimizeFleet": {
+    "data": {
+      "tours": [
+        {
+          "vehicle": "moto",
+          "stops": [
+            {
+              "stop": "a",
+              "arrival": "2026-12-24T08:05:35.000Z",
+              "serviceStart": "2026-12-24T08:05:35.000Z",
+              "departure": "2026-12-24T08:05:35.000Z",
+              "waitingSeconds": 0
+            }
+          ],
+          "load": 1,
+          "departure": "2026-12-24T08:00:00.000Z",
+          "end": "2026-12-24T08:10:58.000Z",
+          "durationSeconds": 658,
+          "travelSeconds": 658,
+          "distanceMeters": 7672,
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -8.002662,
+                12.639193
+              ],
+              [
+                -8.002668,
+                12.639078
+              ],
+              [
+                -8.002534,
+                12.639204
+              ],
+              [
+                -8.002569,
+                12.63935
+              ],
+              [
+                -8.00262,
+                12.639564
+              ],
+              [
+                -8.002662,
+                12.639193
+              ]
+            ]
+          }
+        }
+      ],
+      "unassigned": [
+        {
+          "stop": "b",
+          "reason": "CAPACITY"
+        }
+      ],
+      "unusedVehicles": [],
+      "totals": {
+        "distanceMeters": 7672,
+        "travelSeconds": 658,
+        "durationSeconds": 658
+      },
+      "engine": "osrm"
+    },
+    "meta": {
+      "stops": 2,
+      "vehicles": 1
+    }
+  },
+  "nearest": {
+    "data": {
+      "points": [
+        {
+          "location": {
+            "latitude": 12.639193,
+            "longitude": -8.002662
+          },
+          "distanceMeters": 15,
+          "name": null
+        }
+      ],
+      "engine": "osrm"
+    }
+  },
+  "isochrone": {
+    "data": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "minutes": 5,
+            "mode": "driving",
+            "reachable": true
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -8.0028,
+                  12.669708
+                ],
+                [
+                  -7.993668,
+                  12.660711
+                ],
+                [
+                  -7.987496,
+                  12.654132
+                ],
+                [
+                  -7.983495,
+                  12.647002
+                ],
+                [
+                  -8.0028,
+                  12.669708
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "meta": {
+      "center": {
+        "latitude": 12.6392,
+        "longitude": -8.0028
+      },
+      "mode": "driving",
+      "contours": [
+        5
+      ],
+      "approximate": true,
+      "engine": "osrm"
+    }
+  },
+  "mapStyles": {
+    "data": [
+      {
+        "id": "light",
+        "name": "Light",
+        "description": "Protomaps light basemap.",
+        "url": "https://maps.example.org/v1/maps/styles/light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark",
+        "description": "Protomaps dark basemap, for night use.",
+        "url": "https://maps.example.org/v1/maps/styles/dark"
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "description": "Clean white canvas for data overlays.",
+        "url": "https://maps.example.org/v1/maps/styles/white"
+      },
+      {
+        "id": "grayscale",
+        "name": "Grayscale",
+        "description": "Neutral monochrome basemap for overlays.",
+        "url": "https://maps.example.org/v1/maps/styles/grayscale"
+      },
+      {
+        "id": "black",
+        "name": "Black",
+        "description": "High-contrast black basemap for night overlays.",
+        "url": "https://maps.example.org/v1/maps/styles/black"
+      }
+    ]
+  },
+  "mapMetadata": {
+    "data": {
+      "stylesUrl": "https://maps.example.org/v1/maps/styles",
+      "basemap": {
+        "tiles": "https://maps.example.org/v1/maps/tiles/basemap/{z}/{x}/{y}.pbf",
+        "provider": "protomaps",
+        "schema": "protomaps-v4",
+        "maxzoom": 15,
+        "version": "20261122T073445Z",
+        "bbox": [
+          -12.73924,
+          9.64137,
+          4.74467,
+          25.49951
+        ]
+      },
+      "overlay": {
+        "tiles": "https://maps.example.org/v1/maps/tiles/admin/{z}/{x}/{y}.pbf",
+        "layers": [
+          "admin_area"
+        ]
+      },
+      "glyphs": "https://maps.example.org/static/maps/fonts/{fontstack}/{range}.pbf",
+      "sprites": "https://maps.example.org/static/maps/sprites/protomaps/{flavor}",
+      "coverage": {
+        "countries": [
+          "ML"
+        ]
+      }
+    }
+  },
+  "offlinePacks": {
+    "data": [
+      {
+        "id": "bamako",
+        "name": "Grand Bamako",
+        "countryCode": "ML",
+        "bbox": [
+          -8.12,
+          12.52,
+          -7.88,
+          12.72
+        ],
+        "maxzoom": 14,
+        "sizeBytes": 3453786,
+        "sha256": "1845775e44b0eb8857716a4def0406b0a7a9d3e62a8855f2d480173e2473efaf",
+        "createdAt": "2026-12-25T14:46:51.933Z",
+        "fileName": "bamako.pmtiles",
+        "search": {
+          "fileName": "bamako.search.sqlite",
+          "sizeBytes": 2105344,
+          "sha256": "4610990e1e4593aa9a1c210ac6ddeb3c20bb6bbc352722d3a53bd8eab7835996",
+          "schemaVersion": 1,
+          "counts": {
+            "localities": 145,
+            "streets": 2249,
+            "places": 8338
+          }
+        },
+        "downloadUrl": "https://maps.example.org/v1/maps/offline/packs/bamako/download",
+        "searchUrl": "https://maps.example.org/v1/maps/offline/packs/bamako/search"
+      }
+    ]
+  },
+  "capabilities": {
+    "data": {
+      "version": "v1",
+      "features": {
+        "places": true,
+        "search": true,
+        "geocoding": true,
+        "batchGeocoding": true,
+        "reverseGeocoding": true,
+        "plusCodes": true,
+        "addressValidation": true,
+        "routing": true,
+        "navigation": true,
+        "eta": true,
+        "matrix": true,
+        "mapMatching": true,
+        "routeOptimization": true,
+        "nearest": true,
+        "isochrone": true,
+        "adminAreas": true,
+        "geofencing": true,
+        "timeZone": true,
+        "vectorTiles": true,
+        "staticMaps": true,
+        "staticMapsRaster": true,
+        "offlineMaps": true,
+        "trafficFlow": false
+      },
+      "modes": [
+        "driving",
+        "motorcycle"
+      ]
+    }
+  },
+  "health": {
+    "data": {
+      "status": "ok",
+      "timestamp": "2026-12-26T03:44:08.191Z"
+    }
+  }
+}
