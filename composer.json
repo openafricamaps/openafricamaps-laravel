@@ -7,7 +7,7 @@
     "homepage": "https://github.com/openafricamaps/openafricamaps#readme",
     "support": {
         "issues": "https://github.com/openafricamaps/openafricamaps/issues",
-        "source": "https://github.com/openafricamaps/openafricamaps/tree/main/sdks/laravel"
+        "source": "https://github.com/openafricamaps/openafricamaps/tree/main/OpenAfricaMaps/sdks/laravel"
     },
     "require": {
         "php": "^8.2",
