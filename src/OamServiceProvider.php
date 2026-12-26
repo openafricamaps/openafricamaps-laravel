@@ -9,8 +9,10 @@ use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Client\Factory as Http;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use OpenAfricaMaps\Laravel\View\Map;
+use OpenAfricaMaps\Laravel\View\MapScript;
 
 final class OamServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,7 @@ final class OamServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'openafricamaps');
         Blade::component(Map::class, 'oam-map');
+        Route::get('openafricamaps/map/{version}', MapScript::class)->name('openafricamaps.map-script');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
@@ -49,6 +52,9 @@ final class OamServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../resources/views' => resource_path('views/vendor/openafricamaps'),
             ], 'openafricamaps-views');
+            $this->publishes([
+                __DIR__.'/../resources/dist' => public_path('vendor/openafricamaps'),
+            ], 'openafricamaps-assets');
         }
     }
 }

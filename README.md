@@ -42,7 +42,7 @@ OAM_PUBLIC_KEY=
 | `OAM_TIMEOUT` | `15` | Seconds |
 | `OAM_MAX_RETRIES` | `2` | New tries after an answer 429 or 503 |
 | `OAM_CACHE`, `OAM_CACHE_STORE`, `OAM_CACHE_TTL` | `false`, default store, `3600` | See [Cache](#cache) |
-| `OAM_MAPLIBRE_SCRIPT`, `OAM_MAPLIBRE_STYLE` | unpkg CDN | See [MapLibre](#where-maplibre-comes-from) |
+| `OAM_MAP_SCRIPT` | the one of the package | See [the script of the map](#the-script-of-the-map) |
 
 ## Calling the API
 
@@ -127,19 +127,37 @@ Off by default. With `OAM_CACHE=true`, these answers are kept for an hour: geoco
 
 | Attribute | |
 | :-- | :-- |
-| `markers` | Places, geocoding results, positions, or `['at' => [12.6, -8.0], 'label' => 'Stop', 'color' => '#0284c7']` |
+| `markers` | Places, geocoding results, positions, or `['at' => [12.6, -8.0], 'label' => 'Stop', 'color' => '#0284c7', 'id' => 'stop-1']` |
 | `line`, `line-color` | A route, a GeoJSON LineString, or positions |
-| `center`, `zoom` | Around the markers and the line when omitted |
+| `lines` | Several of them, or `['points' => $route, 'color' => '#0f766e', 'width' => 4, 'id' => 'walk']` |
+| `zones` | Isochrones, localities asked with `geometry: true`, GeoJSON polygons, or `['geometry' => $polygon, 'color' => '#0f766e', 'opacity' => 0.3, 'id' => 'delivery']` |
+| `position` | Where the user is, drawn as a dot |
+| `center`, `zoom` | Around what is on the map when omitted |
 | `theme` | `light`, `dark`, `white`, `grayscale` or `black` |
 | `lang` | Language of the names on the map |
 | `height` | `400px` by default |
 | `label` | Name of the map for screen readers |
 
-Other attributes (`id`, `class`…) go to the element. Labels are shown as text, never as HTML.
+Other attributes (`id`, `class`…) go to the element. Labels are written under their markers as text, never as HTML.
 
-To go further, the MapLibre map is in `element.oamMap`, and the element sends `oam-map:created` with it in `event.detail.map`. After adding a map to the page with a script, call `OamMaps.refresh()`.
+The map is the [`OamMap` of the JavaScript SDK](../sdk/README.md#map), in `element.oamMap`. Use it to react to clicks and to change the map without loading the page again:
 
-**The credits must stay visible**: the licence of the map data requires it. They are in the page itself, so they show even when no script runs.
+```html
+<x-oam-map id="shops" :markers="$shops" />
+
+<script>
+  document.addEventListener('oam-map:created', ({ target, detail: { map } }) => {
+    if (target.id !== 'shops') return;
+    map.on('markerclick', (marker) => (location.href = `/shops/${marker.id}`));
+    map.on('usermove', () => console.log(map.visibleBounds()));
+    document.querySelector('#night').onclick = () => map.setTheme('dark');
+  });
+</script>
+```
+
+After adding or removing maps with a script, call `OamMaps.refresh()`: it opens the new ones and closes those that are gone. The keyboard moves the map but does not reach the markers: show the places in a list too.
+
+**Credits**: the map shows "© OpenStreetMap" for five seconds or until the first gesture, then only the OpenAfricaMaps icon, which opens the licences. The licence of the map data requires them.
 
 ### Keys
 
@@ -147,18 +165,25 @@ To go further, the MapLibre map is in `element.oamMap`, and the element sends `o
 - Giving the same key for both is refused.
 - Anyone can read the public key in your pages: give it only the rights it needs (`tiles` and `styles` for a map) and list your site in it. The server must also accept your site: see its `CORS_ORIGIN`.
 
-### Where MapLibre comes from
+### The script of the map
 
-By default, the browser loads MapLibre GL JS 5.24.2 from the unpkg CDN, checked against its fingerprint. To serve it yourself, copy the two files of the npm package `maplibre-gl` to `public/vendor/maplibre/`:
+Nothing to install: your application serves the script itself, at `/openafricamaps/map/…`, compressed and kept by the browsers until the next version. No other site is called, except your OpenAfricaMaps server.
 
-```dotenv
-OAM_MAPLIBRE_SCRIPT=vendor/maplibre/maplibre-gl.js
-OAM_MAPLIBRE_STYLE=vendor/maplibre/maplibre-gl.css
+To let your web server or a CDN send it, publish it again after each update of the package:
+
+```bash
+php artisan vendor:publish --tag=openafricamaps-assets --force
 ```
 
-If your own bundle already sets `window.maplibregl`, set both to `false`. This component was tried with version 5.24.2 only.
+```dotenv
+OAM_MAP_SCRIPT=vendor/openafricamaps/oam-map.js
+```
 
-With a Content Security Policy, the tags carry the nonce of `Vite::useCspNonce()`. MapLibre also needs `worker-src blob:`, `img-src data: blob:` and your server in `connect-src`. The `height` attribute becomes a `style` attribute, which a strict policy blocks: set the height in your own CSS instead.
+With `'map_script' => false` in `config/openafricamaps.php`, no tag is written: import `vendor/openafricamaps/laravel/resources/dist/oam-map.js` in your own bundle.
+
+With a Content Security Policy, the tags carry the nonce of `Vite::useCspNonce()`. The map also needs `worker-src blob:`, `img-src data: blob:` and your server in `connect-src`. The `height` attribute becomes a `style` attribute, which a strict policy blocks: set the height in your own CSS instead.
+
+The map engine is MapLibre GL JS; its licence and those of its libraries are in `resources/dist/THIRD_PARTY_LICENSES.txt`.
 
 ## Testing your application
 

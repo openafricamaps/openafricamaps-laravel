@@ -29,12 +29,9 @@ return [
         'ttl' => env('OAM_CACHE_TTL', 3600), // seconds
     ],
 
-    // Files of MapLibre GL JS, used by <x-oam-map>. null: version 5.24.2 from
-    // the unpkg CDN. To serve them yourself, give a URL or a path in public/.
-    // false: write no tag, because your own bundle sets window.maplibregl.
-    'maplibre' => [
-        'script' => env('OAM_MAPLIBRE_SCRIPT'),
-        'style' => env('OAM_MAPLIBRE_STYLE'),
-    ],
+    // Script of <x-oam-map>. null: the one of this package, served by your
+    // application. To serve it from a CDN, give a URL or a path in public/.
+    // false: write no tag, because your own bundle imports it.
+    'map_script' => env('OAM_MAP_SCRIPT'),
 
 ];

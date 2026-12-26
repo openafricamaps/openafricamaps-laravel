@@ -50,9 +50,9 @@ final class ProviderTest extends TestCase
         }
     }
 
-    public function test_the_config_and_the_views_can_be_published(): void
+    public function test_the_config_the_views_and_the_script_can_be_published(): void
     {
-        foreach (['openafricamaps-config' => 1, 'openafricamaps-views' => 1] as $tag => $count) {
+        foreach (['openafricamaps-config' => 1, 'openafricamaps-views' => 1, 'openafricamaps-assets' => 1] as $tag => $count) {
             $paths = ServiceProvider::pathsToPublish(OamServiceProvider::class, $tag);
             $this->assertCount($count, $paths);
             $this->assertTrue(File::exists((string) array_key_first($paths)));

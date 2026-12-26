@@ -3,5 +3,8 @@
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
 /testbench.yaml export-ignore
+/resources/js export-ignore
 /tests export-ignore
 /tool export-ignore
+# Written by `pnpm build:laravel`.
+/resources/dist/** text eol=lf linguist-generated -diff
