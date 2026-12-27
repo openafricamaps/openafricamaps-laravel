@@ -72,7 +72,7 @@ class OamClient
      */
     private const CACHEABLE = [
         'geocode', 'autocomplete', 'reverse', 'validateAddress', 'encodePlusCode', 'decodePlusCode',
-        'categories', 'countries', 'country', 'areas', 'area', 'localities', 'mapStyles', 'mapMetadata',
+        'categories', 'countries', 'country', 'areas', 'area', 'localities', 'locality', 'mapStyles', 'mapMetadata',
     ];
 
     private const RETRIED = [429, 503];
@@ -562,6 +562,7 @@ class OamClient
     /**
      * Cities, villages and neighbourhoods.
      *
+     * @param  string|null  $q  Exact names come first, then those that begin with it.
      * @param  string|null  $kind  One kind or several separated by commas, e.g. `QUARTER,SUBURB`.
      * @param  string|null  $area  Area id; the areas it contains are included.
      * @param  bool|null  $geometry  Adds `boundary`, and leaves out localities without one. Heavy.
@@ -581,6 +582,19 @@ class OamClient
             'kind' => $kind,
             'area' => $area,
             'limit' => $limit,
+            'geometry' => $geometry,
+        ]));
+    }
+
+    /**
+     * One locality, by the `id` that `localities()` or `reverse()` gave.
+     *
+     * @param  bool|null  $geometry  Adds `boundary`, null when none is known.
+     * @return OamResponse<Locality>
+     */
+    public function locality(string $id, ?bool $geometry = null): OamResponse
+    {
+        return $this->one(Locality::class, $this->get(__FUNCTION__, '/regions/localities/'.rawurlencode($id), [
             'geometry' => $geometry,
         ]));
     }

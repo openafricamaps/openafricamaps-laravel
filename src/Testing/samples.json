@@ -810,6 +810,50 @@
       "limit": 1
     }
   },
+  "locality": {
+    "data": {
+      "id": "26c80631-09f0-4ab2-9ed3-c4e36d1c910b",
+      "name": "Bolibana",
+      "slug": "bolibana",
+      "kind": "QUARTER",
+      "countryCode": "ML",
+      "areaId": "e6e991b0-687b-4daf-8f71-39d0f368575a",
+      "location": {
+        "latitude": 12.6051607,
+        "longitude": -7.9979611
+      },
+      "boundary": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -8.003,
+                12.6002
+              ],
+              [
+                -7.993,
+                12.6002
+              ],
+              [
+                -7.993,
+                12.6102
+              ],
+              [
+                -8.003,
+                12.6102
+              ],
+              [
+                -8.003,
+                12.6002
+              ]
+            ]
+          ]
+        ]
+      },
+      "boundaryIsApproximate": true
+    }
+  },
   "directions": {
     "data": {
       "routes": [

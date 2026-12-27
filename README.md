@@ -87,7 +87,7 @@ Without the facade, ask for `OpenAfricaMaps\Laravel\OamClient` in a constructor 
 | Maps | `mapStyles` `mapMetadata` `styleUrl` `staticMapUrl` `pmtilesUrl` `offlinePacks` `offlinePackDownloadUrl` `offlinePackSearchUrl` |
 | Routes | `directions` `eta` `navigation` `matrix` `optimize` `optimizeFleet` `isochrone` `mapMatching` `nearest` |
 | Places | `places` `allPlaces` `place` `categories` `search` `autocomplete` `placesAlongRoute` `aggregatePlaces` `geocode` `geocodeBatch` `reverse` `reverseBatch` `encodePlusCode` `decodePlusCode` `validateAddress` |
-| Regions | `countries` `country` `areas` `area` `localities` `geofence` `timeZone` |
+| Regions | `countries` `country` `areas` `area` `localities` `locality` `geofence` `timeZone` |
 | Service | `capabilities` `health` `legalUrl` |
 
 `NavigationSession`, which follows a phone along its route, is left out: it makes no sense on a server. Use the TypeScript or Flutter SDK in the application, and `navigation()` here for the written instructions.

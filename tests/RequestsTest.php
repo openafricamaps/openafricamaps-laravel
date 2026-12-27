@@ -50,6 +50,7 @@ final class RequestsTest extends TestCase
         yield 'areas' => ['areas', fn (OamClient $oam) => $oam->areas('ml', 2, 'a1', 'x', 5), '/regions/countries/ml/areas', ['level' => '2', 'parent' => 'a1', 'q' => 'x', 'limit' => '5']];
         yield 'area' => ['area', fn (OamClient $oam) => $oam->area('bamako'), '/regions/areas/bamako', []];
         yield 'localities' => ['localities', fn (OamClient $oam) => $oam->localities('ml', 'x', 'QUARTER', 'a1', 5, true), '/regions/localities', ['country' => 'ml', 'q' => 'x', 'kind' => 'QUARTER', 'area' => 'a1', 'limit' => '5', 'geometry' => 'true']];
+        yield 'locality' => ['locality', fn (OamClient $oam) => $oam->locality('l 1', true), '/regions/localities/l%201', ['geometry' => 'true']];
         yield 'timeZone' => ['timeZone', fn (OamClient $oam) => $oam->timeZone(self::AT, $time, 'fr'), '/regions/timezone', ['at' => '12.6392,-8.0028', 'time' => $iso, 'language' => 'fr']];
         yield 'directions' => ['directions', fn (OamClient $oam) => $oam->directions(self::AT, self::TO, mode: TransportMode::Motorcycle, alternatives: true, avoid: $avoid, departureTime: $time), '/routes/directions', [...$trip, 'alternatives' => 'true', 'departure_time' => $iso]];
         yield 'navigation' => ['navigation', fn (OamClient $oam) => $oam->navigation(self::AT, self::TO, 'motorcycle', 'fr', $avoid, '2026-12-24T08:00:00Z', 'Point G'), '/routes/navigation', [...$trip, 'language' => 'fr', 'departure_time' => '2026-12-24T08:00:00Z', 'destination_name' => 'Point G']];

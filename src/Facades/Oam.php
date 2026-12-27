@@ -72,6 +72,7 @@ use OpenAfricaMaps\Laravel\Testing\RecordedCall;
  * @method static OamResponse<Collection<int, GeofenceResult>> geofence(mixed[] $points, mixed[] $zones)
  * @method static OamResponse<TimeZoneResult> timeZone(Coordinate|mixed[]|string $at, DateTimeInterface|string|null $time = null, ?string $lang = null)
  * @method static OamResponse<Collection<int, Locality>> localities(?string $country = null, ?string $q = null, ?string $kind = null, ?string $area = null, ?int $limit = null, ?bool $geometry = null)
+ * @method static OamResponse<Locality> locality(string $id, ?bool $geometry = null)
  * @method static OamResponse<DirectionsResult> directions(Coordinate|mixed[]|string $from, Coordinate|mixed[]|string $to, mixed[] $via = [], TransportMode|string|null $mode = null, ?bool $alternatives = null, mixed[]|null $avoid = null, DateTimeInterface|string|null $departureTime = null)
  * @method static OamResponse<DirectionsResult> navigation(Coordinate|mixed[]|string $from, Coordinate|mixed[]|string $to, TransportMode|string|null $mode = null, ?string $lang = null, mixed[]|null $avoid = null, DateTimeInterface|string|null $departureTime = null, ?string $destinationName = null)
  * @method static OamResponse<EtaResult> eta(Coordinate|mixed[]|string $from, Coordinate|mixed[]|string $to, TransportMode|string|null $mode = null, DateTimeInterface|string|null $departAt = null, mixed[]|null $avoid = null)

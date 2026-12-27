@@ -57,6 +57,7 @@ final class LiveTest extends TestCase
         yield 'areas' => [fn (OamClient $oam) => $oam->areas('ml', level: 1)];
         yield 'area' => [fn (OamClient $oam) => $oam->area('bamako')];
         yield 'localities' => [fn (OamClient $oam) => $oam->localities('ml', kind: 'QUARTER', limit: 2, geometry: true)];
+        yield 'locality' => [fn (OamClient $oam) => $oam->locality($oam->localities('ml', limit: 1)->data->first()->id ?? '', geometry: true)];
         yield 'geofence' => [fn (OamClient $oam) => $oam->geofence([self::AT, ['id' => 'far', 'lat' => 12.9, 'lng' => -8]], [['id' => 'z', 'center' => self::AT, 'radiusMeters' => 500], ['id' => 'b', 'area' => 'bamako']])];
         yield 'timeZone' => [fn (OamClient $oam) => $oam->timeZone(self::AT, new \DateTimeImmutable('2026-12-24T08:00:00Z'), 'fr')];
         yield 'directions' => [fn (OamClient $oam) => $oam->directions(self::AT, self::TO, mode: 'motorcycle', alternatives: true)];
