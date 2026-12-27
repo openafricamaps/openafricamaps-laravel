@@ -67,6 +67,7 @@ final class LiveTest extends TestCase
         yield 'matrix' => [fn (OamClient $oam) => $oam->matrix([self::AT, self::TO])];
         yield 'mapMatching' => [fn (OamClient $oam) => $oam->mapMatching([self::AT, ['location' => [12.6397, -8.0020], 'accuracyMeters' => 10], [12.64, -8.0010]])];
         yield 'optimize' => [fn (OamClient $oam) => $oam->optimize([self::AT, self::TO, [12.645, -7.99]])];
+        yield 'optimize in an order' => [fn (OamClient $oam) => $oam->optimize([self::AT, self::TO, [12.645, -7.99]], before: [[2, 1]])];
         yield 'optimizeFleet' => [fn (OamClient $oam) => $oam->optimizeFleet([['id' => 'moto', 'start' => self::AT, 'capacity' => 2]], [['id' => 'a', 'at' => self::TO, 'demand' => 1], ['id' => 'b', 'at' => [12.645, -7.99], 'demand' => 5]])];
         yield 'nearest' => [fn (OamClient $oam) => $oam->nearest(self::AT, number: 2)];
         yield 'isochrone' => [fn (OamClient $oam) => $oam->isochrone(self::AT, [5])];

@@ -78,7 +78,7 @@ use OpenAfricaMaps\Laravel\Testing\RecordedCall;
  * @method static OamResponse<EtaResult> eta(Coordinate|mixed[]|string $from, Coordinate|mixed[]|string $to, TransportMode|string|null $mode = null, DateTimeInterface|string|null $departAt = null, mixed[]|null $avoid = null)
  * @method static OamResponse<MatrixResult> matrix(mixed[] $origins, mixed[]|null $destinations = null, TransportMode|string|null $mode = null)
  * @method static OamResponse<MapMatchResult> mapMatching(mixed[] $path, TransportMode|string|null $mode = null)
- * @method static OamResponse<OptimizeResult> optimize(mixed[] $waypoints, TransportMode|string|null $mode = null, ?bool $roundtrip = null, ?string $source = null, ?string $destination = null)
+ * @method static OamResponse<OptimizeResult> optimize(mixed[] $waypoints, TransportMode|string|null $mode = null, ?bool $roundtrip = null, ?string $source = null, ?string $destination = null, ?array<array{int, int}> $before = null)
  * @method static OamResponse<FleetResult> optimizeFleet(mixed[] $vehicles, mixed[] $stops, TransportMode|string|null $mode = null, DateTimeInterface|string|null $departureTime = null, ?bool $balance = null, ?bool $geometry = null)
  * @method static OamResponse<NearestResult> nearest(Coordinate|mixed[]|string $at, TransportMode|string|null $mode = null, ?int $number = null)
  * @method static OamResponse<IsochroneResult> isochrone(Coordinate|mixed[]|string $center, mixed[] $contours, TransportMode|string|null $mode = null)

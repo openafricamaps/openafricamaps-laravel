@@ -746,6 +746,7 @@ class OamClient
      * @param  array<CoordinateInput>  $waypoints
      * @param  string|null  $source  `any`, or `first` to start at the first stop.
      * @param  string|null  $destination  `any`, or `last` to finish at the last one.
+     * @param  array<array{int, int}>|null  $before  Stops that must come before others, as indices of `$waypoints`: `[[1, 2]]` passes by waypoint 1, the pickup, before waypoint 2, its delivery.
      * @return OamResponse<OptimizeResult>
      */
     public function optimize(
@@ -754,6 +755,7 @@ class OamClient
         ?bool $roundtrip = null,
         ?string $source = null,
         ?string $destination = null,
+        ?array $before = null,
     ): OamResponse {
         return $this->one(OptimizeResult::class, $this->post(__FUNCTION__, '/routes/optimize', [
             'waypoints' => self::each($waypoints, self::point(...)),
@@ -761,6 +763,7 @@ class OamClient
             'roundtrip' => $roundtrip,
             'source' => $source,
             'destination' => $destination,
+            'before' => $before,
         ]));
     }
 

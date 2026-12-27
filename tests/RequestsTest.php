@@ -124,8 +124,8 @@ final class RequestsTest extends TestCase
             'mode' => 'driving',
             'path' => [self::POINT, [...self::POINT_TO, 'timestamp' => $time->getTimestamp(), 'accuracyMeters' => 8], [...self::POINT, 'timestamp' => 1757000000]],
         ]];
-        yield 'optimize' => ['optimize', fn (OamClient $oam) => $oam->optimize([self::AT, self::TO], 'driving', false, 'first', 'last'), '/routes/optimize', [
-            'waypoints' => [self::POINT, self::POINT_TO], 'mode' => 'driving', 'roundtrip' => false, 'source' => 'first', 'destination' => 'last',
+        yield 'optimize' => ['optimize', fn (OamClient $oam) => $oam->optimize([self::AT, self::TO], 'driving', false, 'first', 'last', [[0, 1]]), '/routes/optimize', [
+            'waypoints' => [self::POINT, self::POINT_TO], 'mode' => 'driving', 'roundtrip' => false, 'source' => 'first', 'destination' => 'last', 'before' => [[0, 1]],
         ]];
         yield 'optimizeFleet' => ['optimizeFleet', fn (OamClient $oam) => $oam->optimizeFleet(
             [['id' => 'moto', 'start' => self::AT, 'end' => self::TO, 'capacity' => 20, 'availableFrom' => $time], ['id' => 'car', 'start' => self::AT, 'openEnd' => true]],
