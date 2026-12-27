@@ -81,6 +81,9 @@ class OamClient
 
     public readonly string $baseUrl;
 
+    /** The server as the browsers reach it; `$baseUrl` unless another one is given. */
+    public readonly string $publicBaseUrl;
+
     /** Goes to the browser: see `styleUrl()` and the Blade map. */
     public readonly ?string $publicKey;
 
@@ -94,6 +97,7 @@ class OamClient
      * @param  int  $maxRetries  New tries after an answer 429 or 503.
      * @param  Cache|null  $cache  Keeps the answers that rarely change.
      * @param  int  $cacheTtl  Seconds.
+     * @param  string|null  $publicBaseUrl  Written in the URLs and in the pages instead of `$baseUrl`.
      */
     public function __construct(
         private readonly Http $http,
@@ -104,8 +108,12 @@ class OamClient
         private readonly int $maxRetries = 2,
         private readonly ?Cache $cache = null,
         private readonly int $cacheTtl = 3600,
+        ?string $publicBaseUrl = null,
     ) {
         $this->baseUrl = self::normalizeBaseUrl($baseUrl);
+        $this->publicBaseUrl = trim($publicBaseUrl ?? '') === ''
+            ? $this->baseUrl
+            : self::normalizeBaseUrl((string) $publicBaseUrl, 'OAM_PUBLIC_URL');
         $this->apiKey = trim($apiKey ?? '') ?: null;
         $this->publicKey = trim($publicKey ?? '') ?: null;
         if ($this->publicKey !== null && $this->publicKey === $this->apiKey) {
@@ -889,7 +897,7 @@ class OamClient
     /** Page of the licences and credits, on the server of the API. */
     public function legalUrl(): string
     {
-        return self::origin($this->baseUrl).'/legal';
+        return self::origin($this->publicBaseUrl).'/legal';
     }
 
     /** @return OamResponse<Collection<int, OfflinePack>> */
@@ -945,9 +953,9 @@ class OamClient
     protected function send(string $call, string $method, string $path, array $parameters): array
     {
         if ($method === 'POST') {
-            return $this->request($method, $this->url($path), $parameters);
+            return $this->request($method, self::address($this->baseUrl, $path), $parameters);
         }
-        $url = $this->url($path, $parameters);
+        $url = self::address($this->baseUrl, $path, $parameters);
         if ($this->cache === null || ! in_array($call, self::CACHEABLE, true)) {
             return $this->request($method, $url);
         }
@@ -1066,23 +1074,23 @@ class OamClient
      */
     private function publicUrl(string $path, array $query = []): string
     {
-        return $this->url($path, self::present([...$query, 'key' => $this->publicKey]));
+        return self::address($this->publicBaseUrl, $path, self::present([...$query, 'key' => $this->publicKey]));
     }
 
     /** @param  array<string, mixed>  $query */
-    private function url(string $path, array $query = []): string
+    private static function address(string $base, string $path, array $query = []): string
     {
         $query = array_map(static fn (mixed $value): mixed => is_bool($value) ? ($value ? 'true' : 'false') : $value, $query);
 
-        return $this->baseUrl.$path.($query === [] ? '' : '?'.http_build_query($query));
+        return $base.$path.($query === [] ? '' : '?'.http_build_query($query));
     }
 
-    private static function normalizeBaseUrl(string $url): string
+    private static function normalizeBaseUrl(string $url, string $setting = 'OAM_URL'): string
     {
         $url = rtrim(trim($url), '/');
         if (preg_match('~^https?://[^/?#\s@]+(/[^?#\s]*)?$~i', $url) !== 1) {
             throw new InvalidArgumentException(
-                'Give the URL of an OpenAfricaMaps server, such as https://maps.example.org: set OAM_URL in .env.',
+                "Give the URL of an OpenAfricaMaps server, such as https://maps.example.org: set {$setting} in .env.",
             );
         }
 
@@ -1162,6 +1170,7 @@ class OamClient
     {
         return [
             'baseUrl' => $this->baseUrl,
+            'publicBaseUrl' => $this->publicBaseUrl,
             'publicKey' => $this->publicKey,
             'apiKey' => $this->apiKey === null ? null : '********',
         ];

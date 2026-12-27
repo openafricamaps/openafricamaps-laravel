@@ -7,6 +7,12 @@ return [
     // Address of your OpenAfricaMaps server, with or without /v1.
     'url' => env('OAM_URL'),
 
+    // Address of the same server for the browsers of your visitors, when they
+    // cannot reach the one above: http://oam:3000 in Docker, for instance. It is
+    // the one written in the pages and in styleUrl(), staticMapUrl()…
+    // Empty: the one above.
+    'public_url' => env('OAM_PUBLIC_URL'),
+
     // Secret key, for the calls made by your server. It never reaches a page.
     'key' => env('OAM_API_KEY'),
 

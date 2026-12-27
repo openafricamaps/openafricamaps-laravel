@@ -35,6 +35,7 @@ final class OamServiceProvider extends ServiceProvider
                     ? $app->make(CacheFactory::class)->store($text('cache.store'))
                     : null,
                 cacheTtl: (int) ($text('cache.ttl') ?? 3600),
+                publicBaseUrl: $text('public_url'),
             );
         });
     }

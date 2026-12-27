@@ -131,5 +131,8 @@ final class FakeTest extends TestCase
         $fake = Oam::fake();
 
         $this->assertSame('https://maps.example.org/v1/maps/styles/light?key='.self::PUBLIC_KEY, $fake->styleUrl());
+
+        config(['openafricamaps.public_url' => 'https://public.example.org']);
+        $this->assertStringStartsWith('https://public.example.org/v1/', Oam::fake()->styleUrl());
     }
 }

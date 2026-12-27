@@ -136,6 +136,21 @@ final class MapTest extends TestCase
         $this->assertStringNotContainsString(self::SERVER_KEY, Blade::render('<x-oam-map />{{ Oam::styleUrl() }}'));
     }
 
+    public function test_the_page_has_its_own_address_of_the_server(): void
+    {
+        config(['openafricamaps.url' => 'http://oam:3000', 'openafricamaps.public_url' => 'https://maps.example.org/']);
+        $this->app->forgetInstance(OamClient::class);
+        Oam::clearResolvedInstances();
+        $this->answer([]);
+        Oam::countries();
+
+        $this->assertSame('http://oam:3000/v1/regions/countries', $this->sent()[0]->url());
+        $this->assertSame('https://maps.example.org/v1', $this->settings('<x-oam-map />')['url']);
+        $html = Blade::render('<x-oam-map />{{ Oam::styleUrl() }} {{ Oam::staticMapUrl([12.6, -8]) }} {{ Oam::pmtilesUrl() }} {{ Oam::offlinePackDownloadUrl("b") }} {{ Oam::offlinePackSearchUrl("b") }} {{ Oam::legalUrl() }}');
+        $this->assertStringNotContainsString('oam:3000', $html);
+        $this->assertStringContainsString('https://maps.example.org/legal', $html);
+    }
+
     /** @return iterable<string, array{bool}> */
     public static function encodings(): iterable
     {

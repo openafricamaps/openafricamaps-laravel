@@ -108,10 +108,12 @@ final class Oam extends Facade
     {
         $url = config('openafricamaps.url');
         $publicKey = config('openafricamaps.public_key');
+        $publicUrl = config('openafricamaps.public_url');
         $fake = new OamFake(
             $answers,
             is_string($url) && $url !== '' ? $url : 'https://maps.example.org',
             is_string($publicKey) ? $publicKey : null,
+            is_string($publicUrl) ? $publicUrl : null,
         );
         self::swap($fake);
 

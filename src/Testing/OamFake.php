@@ -33,8 +33,9 @@ final class OamFake extends OamClient
         private array $answers = [],
         string $baseUrl = 'https://maps.example.org',
         ?string $publicKey = null,
+        ?string $publicBaseUrl = null,
     ) {
-        parent::__construct(new Http, $baseUrl, publicKey: $publicKey);
+        parent::__construct(new Http, $baseUrl, publicKey: $publicKey, publicBaseUrl: $publicBaseUrl);
         $unknown = array_diff(array_keys($answers), array_keys(self::samples()));
         if ($unknown !== []) {
             throw new InvalidArgumentException('OamClient makes no call named '.implode(', ', $unknown).'.');

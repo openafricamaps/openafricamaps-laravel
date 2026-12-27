@@ -37,12 +37,24 @@ OAM_PUBLIC_KEY=
 | Setting | Default | |
 | :-- | :-- | :-- |
 | `OAM_URL` | none | Address of the server, with or without `/v1` |
+| `OAM_PUBLIC_URL` | `OAM_URL` | Address of the same server for the browsers, see [Two addresses](#two-addresses) |
 | `OAM_API_KEY` | none | Sent in a header by your server |
 | `OAM_PUBLIC_KEY` | none | Written in the pages and in the URLs |
 | `OAM_TIMEOUT` | `15` | Seconds |
 | `OAM_MAX_RETRIES` | `2` | New tries after an answer 429 or 503 |
 | `OAM_CACHE`, `OAM_CACHE_STORE`, `OAM_CACHE_TTL` | `false`, default store, `3600` | See [Cache](#cache) |
 | `OAM_MAP_SCRIPT` | the one of the package | See [the script of the map](#the-script-of-the-map) |
+
+### Two addresses
+
+In Docker or on a private network, your application often reaches the server at an address your visitors do not have. Give both:
+
+```dotenv
+OAM_URL=http://oam:3000
+OAM_PUBLIC_URL=https://maps.example.org
+```
+
+PHP calls the first. The second is written in the pages: the map, `styleUrl`, `staticMapUrl`, `pmtilesUrl`, `legalUrl`, `offlinePackDownloadUrl` and `offlinePackSearchUrl`. Set `OAM_PUBLIC_URL` on the OpenAfricaMaps server too: it uses it for the addresses in its answers, such as those of `offlinePacks()`.
 
 ## Calling the API
 

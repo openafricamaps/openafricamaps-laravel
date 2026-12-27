@@ -50,6 +50,20 @@ final class ProviderTest extends TestCase
         }
     }
 
+    public function test_the_public_url_is_the_url_unless_given(): void
+    {
+        foreach ([null, '', ' '] as $empty) {
+            config(['openafricamaps.public_url' => $empty]);
+            $this->app->forgetInstance(OamClient::class);
+            $this->assertSame('https://maps.example.org/v1', $this->client()->publicBaseUrl);
+        }
+
+        config(['openafricamaps.public_url' => 'maps.example.org']);
+        $this->app->forgetInstance(OamClient::class);
+        $this->expectExceptionMessage('set OAM_PUBLIC_URL in .env');
+        $this->client();
+    }
+
     public function test_the_config_the_views_and_the_script_can_be_published(): void
     {
         foreach (['openafricamaps-config' => 1, 'openafricamaps-views' => 1, 'openafricamaps-assets' => 1] as $tag => $count) {

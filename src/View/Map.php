@@ -98,7 +98,7 @@ final class Map extends Component
     public function settings(): string
     {
         return json_encode([
-            'url' => $this->client->baseUrl,
+            'url' => $this->client->publicBaseUrl,
             'key' => $this->client->publicKey,
             'theme' => $this->theme->value,
             'lang' => $this->lang,
