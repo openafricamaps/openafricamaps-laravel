@@ -169,7 +169,7 @@ The map is the [`OamMap` of the JavaScript SDK](../sdk/README.md#map), in `eleme
 
 After adding or removing maps with a script, call `OamMaps.refresh()`: it opens the new ones and closes those that are gone. The keyboard moves the map but does not reach the markers: show the places in a list too.
 
-**Credits**: the map shows "© OpenStreetMap" for five seconds or until the first gesture, then only the OpenAfricaMaps icon, which opens the licences. The licence of the map data requires them.
+**Credits**: the map always shows the OpenAfricaMaps icon and "© OpenStreetMap". A press opens a window with the sources and their licences. The licence of the map data requires them.
 
 ### Keys
 
