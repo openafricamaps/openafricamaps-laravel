@@ -6,8 +6,12 @@ Laravel 12 and 13, PHP 8.2 or later (Laravel 13 needs 8.3).
 
 ## Installation
 
+> **Not on Packagist yet.** Until then, install it from a copy of the repository, next to your project:
+
 ```bash
-composer require "openafricamaps/laravel:^1.0@RC"
+git clone --branch v1.0.0-rc.2 https://github.com/openafricamaps/openafricamaps.git ../openafricamaps
+composer config repositories.openafricamaps path ../openafricamaps/OpenAfricaMaps/sdks/laravel
+composer require "openafricamaps/laravel:@dev"
 ```
 
 Then, in `.env`:
