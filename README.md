@@ -1,5 +1,7 @@
 # OpenAfricaMaps SDK for Laravel
 
+[Documentation](https://openafricamaps.vercel.app/docs/laravel), in English and in French.
+
 The whole API of [OpenAfricaMaps](https://github.com/openafricamaps/openafricamaps) in PHP, a map for Blade, a fake for your tests, and adapters for code written for Google Maps or Mapbox.
 
 Laravel 12 and 13, PHP 8.2 or later (Laravel 13 needs 8.3).
