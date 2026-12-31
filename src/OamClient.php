@@ -697,17 +697,20 @@ class OamClient
      *
      * @param  array<CoordinateInput>  $origins
      * @param  array<CoordinateInput>|null  $destinations  The origins when omitted.
+     * @param  Moment  $departureTime  Now when omitted. Counts when the service has rush hours.
      * @return OamResponse<MatrixResult>
      */
     public function matrix(
         array $origins,
         ?array $destinations = null,
         TransportMode|string|null $mode = null,
+        DateTimeInterface|string|null $departureTime = null,
     ): OamResponse {
         return $this->one(MatrixResult::class, $this->get(__FUNCTION__, '/routes/matrix', [
             'origins' => self::positions($origins),
             'destinations' => $destinations === null ? null : self::positions($destinations),
             'mode' => self::value($mode),
+            'departure_time' => self::moment($departureTime),
         ]));
     }
 
@@ -747,6 +750,7 @@ class OamClient
      * @param  string|null  $source  `any`, or `first` to start at the first stop.
      * @param  string|null  $destination  `any`, or `last` to finish at the last one.
      * @param  array<array{int, int}>|null  $before  Stops that must come before others, as indices of `$waypoints`: `[[1, 2]]` passes by waypoint 1, the pickup, before waypoint 2, its delivery.
+     * @param  Moment  $departureTime  Now when omitted. Counts when the service has rush hours.
      * @return OamResponse<OptimizeResult>
      */
     public function optimize(
@@ -756,6 +760,7 @@ class OamClient
         ?string $source = null,
         ?string $destination = null,
         ?array $before = null,
+        DateTimeInterface|string|null $departureTime = null,
     ): OamResponse {
         return $this->one(OptimizeResult::class, $this->post(__FUNCTION__, '/routes/optimize', [
             'waypoints' => self::each($waypoints, self::point(...)),
@@ -764,6 +769,7 @@ class OamClient
             'source' => $source,
             'destination' => $destination,
             'before' => $before,
+            'departure_time' => self::moment($departureTime),
         ]));
     }
 
@@ -834,17 +840,20 @@ class OamClient
      *
      * @param  CoordinateInput  $center
      * @param  array<int>  $contours  1 to 5 durations, from 1 to 60 minutes.
+     * @param  Moment  $departureTime  Now when omitted. Counts when the service has rush hours.
      * @return OamResponse<IsochroneResult>
      */
     public function isochrone(
         Coordinate|array|string $center,
         array $contours,
         TransportMode|string|null $mode = null,
+        DateTimeInterface|string|null $departureTime = null,
     ): OamResponse {
         return $this->one(IsochroneResult::class, $this->get(__FUNCTION__, '/routes/isochrone', [
             'center' => self::position($center),
             'contours' => implode(',', $contours),
             'mode' => self::value($mode),
+            'departure_time' => self::moment($departureTime),
         ]));
     }
 

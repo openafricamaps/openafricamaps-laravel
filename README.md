@@ -131,7 +131,7 @@ Off by default. With `OAM_CACHE=true`, these answers are kept for an hour: geoco
 
 | Attribute | |
 | :-- | :-- |
-| `markers` | Places, geocoding results, positions, or `['at' => [12.6, -8.0], 'label' => 'Stop', 'color' => '#0284c7', 'id' => 'stop-1']` |
+| `markers` | Places, geocoding results, positions, or `['at' => [12.6, -8.0], 'label' => 'Stop', 'color' => '#0284c7', 'id' => 'stop-1', 'icon' => 'shop']` |
 | `line`, `line-color` | A route, a GeoJSON LineString, or positions |
 | `lines` | Several of them, or `['points' => $route, 'color' => '#0f766e', 'width' => 4, 'id' => 'walk']` |
 | `zones` | Isochrones, localities asked with `geometry: true`, GeoJSON polygons, or `['geometry' => $polygon, 'color' => '#0f766e', 'opacity' => 0.3, 'id' => 'delivery']` |
@@ -143,6 +143,19 @@ Off by default. With `OAM_CACHE=true`, these answers are kept for an hour: geoco
 | `label` | Name of the map for screen readers |
 
 Other attributes (`id`, `class`…) go to the element. Labels are written under their markers as text, never as HTML.
+
+### Icons on the markers
+
+```blade
+<x-oam-map :markers="[
+    ['at' => [12.65, -8.0], 'label' => 'Awa', 'color' => '#0f766e', 'icon' => 'motorcycle'],
+    ['at' => [12.64, -8.01], 'icon' => asset('logo.png')],
+]" />
+```
+
+The names are `motorcycle`, `bicycle`, `car`, `bus`, `truck`, `shop`, `market`, `restaurant`, `hotel`, `home`, `pharmacy`, `hospital`, `school`, `bank`, `fuel`, `garage`, `package`, `person`, `flag`, `star`. The icon is drawn inside the dot, in the `color` of the marker; it turns dark on a light colour.
+
+They are also the cases of `MarkerIcon`. Any other text is the address of your own picture, which takes the place of the dot. Write `new MarkerImage($url, size: 48)` to choose its longest side, 40 by default. The dot stays while the picture loads, and if it cannot be read. A picture of another site must allow yours (CORS), and `img-src` must allow it if the page has a Content Security Policy.
 
 The map is the [`OamMap` of the JavaScript SDK](https://github.com/openafricamaps/openafricamaps/blob/main/OpenAfricaMaps/sdks/sdk/README.md#map), in `element.oamMap`. Use it to react to clicks and to change the map without loading the page again:
 

@@ -14,9 +14,11 @@ use OpenAfricaMaps\Laravel\Data\GeocodeResult;
 use OpenAfricaMaps\Laravel\Data\IsochroneFeature;
 use OpenAfricaMaps\Laravel\Data\Place;
 use OpenAfricaMaps\Laravel\Data\Route;
+use OpenAfricaMaps\Laravel\Enums\MarkerIcon;
 use OpenAfricaMaps\Laravel\Facades\Oam;
 use OpenAfricaMaps\Laravel\OamClient;
 use OpenAfricaMaps\Laravel\View\MapScript;
+use OpenAfricaMaps\Laravel\View\MarkerImage;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class MapTest extends TestCase
@@ -61,6 +63,21 @@ final class MapTest extends TestCase
         $this->assertSame('oam-map oam-map-dark rounded', $element->getAttribute('class'));
         $this->assertSame('trip', $element->getAttribute('id'));
         $this->assertStringStartsWith('height:60vh', $element->getAttribute('style'));
+    }
+
+    public function test_it_shows_icons_and_pictures(): void
+    {
+        $settings = $this->settings('<x-oam-map :markers="$markers" />', ['markers' => [
+            ['at' => [12.6, -8], 'icon' => 'shop'],
+            ['at' => [12.6, -8], 'icon' => MarkerIcon::Motorcycle],
+            ['at' => [12.6, -8], 'icon' => '/logo.png'],
+            ['at' => [12.6, -8], 'icon' => new MarkerImage('/logo.png', 60)],
+            ['latitude' => 12.6, 'longitude' => -8, 'icon' => ''],
+        ]]);
+        $this->assertEquals(
+            ['shop', 'motorcycle', ['url' => '/logo.png', 'size' => 40], ['url' => '/logo.png', 'size' => 60], null],
+            array_map(static fn (array $marker): mixed => $marker['icon'] ?? null, $settings['markers']),
+        );
     }
 
     public function test_it_reads_a_center_and_other_lines(): void

@@ -110,6 +110,7 @@ final class Map extends Component
                 'point' => self::pair($marker->at),
                 'label' => $marker->label ?? '',
                 'color' => $marker->color,
+                ...($marker->icon === null ? [] : ['icon' => $marker->icon]),
             ], $this->points, array_keys($this->points)),
             'lines' => array_map(static fn (Line $line, int $index): array => [
                 'id' => $line->id ?? "line-{$index}",

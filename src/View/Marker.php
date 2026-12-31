@@ -7,6 +7,7 @@ namespace OpenAfricaMaps\Laravel\View;
 use OpenAfricaMaps\Laravel\Coordinate;
 use OpenAfricaMaps\Laravel\Data\GeocodeResult;
 use OpenAfricaMaps\Laravel\Data\Place;
+use OpenAfricaMaps\Laravel\Enums\MarkerIcon;
 
 /**
  * A point on `<x-oam-map>`. Its label is written under it.
@@ -24,11 +25,12 @@ final readonly class Marker
         public ?string $label = null,
         public string $color = self::COLOR,
         public ?string $id = null,
+        public MarkerIcon|MarkerImage|null $icon = null,
     ) {}
 
     /**
      * Reads a place, a geocoding result, a position, or
-     * `['at' => …, 'label' => …, 'color' => …, 'id' => …]`. Null for a result without a
+     * `['at' => …, 'label' => …, 'color' => …, 'id' => …, 'icon' => …]`. Null for a result without a
      * known position.
      *
      * @param  MarkerInput  $value
@@ -50,12 +52,18 @@ final readonly class Marker
         $at = $value['at'] ?? $value;
         $label = $value['label'] ?? null;
         $color = $value['color'] ?? null;
+        $icon = $value['icon'] ?? null;
 
         return new self(
-            Coordinate::from($at instanceof Coordinate || is_string($at) ? $at : array_diff_key((array) $at, ['label' => true, 'color' => true, 'id' => true])),
+            Coordinate::from($at instanceof Coordinate || is_string($at) ? $at : array_diff_key((array) $at, ['label' => true, 'color' => true, 'id' => true, 'icon' => true])),
             is_scalar($label) ? (string) $label : null,
             is_string($color) ? $color : self::COLOR,
             is_scalar($value['id'] ?? null) ? (string) $value['id'] : null,
+            match (true) {
+                $icon instanceof MarkerIcon, $icon instanceof MarkerImage => $icon,
+                is_string($icon) => MarkerIcon::tryFrom($icon) ?? ($icon === '' ? null : new MarkerImage($icon)),
+                default => null,
+            },
         );
     }
 }
